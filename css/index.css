@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #ffffff;
+    color: rgb(40, 107, 215);
+    padding: 10px 0;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Cuerpo del contenido del main*/
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    width: 100%;
+
+}
+
+/* Cuerpo de la seccion principal*/
+.cuerpo {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    width:90%;
+    min-width:250px;
+    height: 470px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+    box-shadow: 1px 1px 10px 1px rgba(0, 0, 0, 0.4);
+
+}
+
+.tituloDos{
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px 20px 0 0;
+}
+h2{
+    
+  font-size: 25px;
+     margin: 30px;
+     margin-top: 25px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+.contenido-tareas {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: rgb(255, 255, 255);
+}
+input{
+      width: 70%;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background-color:rgb(229, 229, 229);
+    border: 1px solid rgb(177, 178, 179);
+    outline: none;
+   font-size: 20px;
+    padding: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+.btn {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 20%;
+    height: 40px;
+    color: white;
+    background-color: rgb(40, 107, 215);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px;
+    
+}
+.letraBtn{
+    font-size: 20px;
+}
+/* Filtros de tareas */
+.filtros{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    width: 90%;
+    height: 40px;
+    gap: 10px;
+    background-color: rgb(255, 255, 255);
+    border-bottom: 1px solid rgb(200, 200, 200);
+   
+
+}
+/* Estilos de los botones de filtros */
+.btnP{
+    width: 100px;
+    height: 100%;
+    border: none;
+    color: rgb(0, 0, 0);
+background-color: rgb(255, 255, 255);
+cursor: pointer;
+
+
+}
+.btnP.blue{
+    background-color: rgb(40, 107, 215);
+    color: rgb(255, 255, 255);
+}
+.btnPr{
+    width: 100px;
+    height: 100%;
+    border: none;
+    color: rgb(0, 0, 0);
+background-color: rgb(255, 255, 255);
+cursor: pointer;
+}
+.btnF{
+    width: 100px;
+    height: 100%;
+    border: none;
+    color: rgb(0, 0, 0);
+background-color: rgb(255, 255, 255);
+cursor: pointer;
+}
+
+.btnnn.active{
+   border-bottom: 1px solid rgb(40, 107, 215);
+}
+/*-----------------------------*/
+
+/* Estilos cuadro principal de la lista de tareas */
+
+
+.Cuadros-tareas{
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 200px;
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Estilos de las tareas pendientes */
+.tareas-pendientes ,
+.tareas-progreso,
+.tareas-finalizadas{
+visibility: hidden;
+position: absolute;
+width: 100%;
+height: 100%;
+background-color: rgb(255, 255, 255);
+box-shadow: 1px 1px 10px 1px rgba(0, 0, 0, 0.4);
+opacity: 1;
+pointer-events: none;
+transform: translateY(-100%);
+ transition: transform 0.4s ease-in-out;
+ overflow: auto;
+}
+
+.tareas-pendientes{
+    background-color: rgb(255, 255, 255);
+}
+
+.mostrar{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cajaTarea{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    width: 95%;
+    height: 50px;
+    background-color: rgb(255, 255, 255);
+    margin: 10px;
+    box-shadow: 1px 1px 10px 1px rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    padding: 4px;
+    overflow: auto;
+    
+}
+.editarTarea{
+     display: flex;
+    align-items: center;
+     width: 10%;
+    height: 90%;
+    background-color: rgb(255, 255, 255);
+   padding: 2px;
+    cursor: pointer;
+}
+.editarTarea.re{
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.nuevaTarea{
+      width: 85%;
+    height: 90%;
+    background-color: rgb(255, 255, 255);
+    padding: 10px;
+   
+}
+.tachado{
+    text-decoration: line-through;
+}
+.checkTarea{
+    width: 20px;
+    height: 40%;
+   margin: 10px;
+   cursor: pointer;
+}
+.checkTarea2{
+    width: 20px;
+    height: 40%;
+   margin: 10px;
+   cursor: pointer;
+    accent-color: rgb(63, 197, 10);
+}
+@media (min-width: 1420px) {
+ .cuerpo {
+    width: 40%;
+  }
+}
+

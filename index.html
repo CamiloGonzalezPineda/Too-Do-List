@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<!--Encabezado del contenido del main-->
+    <header>
+        <h1>Lista de Pendientes</h1>
+    </header>
+
+    <!--Cuerpo del contenido del main-->
+    <main>
+        <!--contendi para agregar tareas-->
+        <section class="cuerpo">
+            <div class="tituloDos">
+                 <h2>Mis tareas</h2>
+            </div>
+           
+            <div class="contenido-tareas">
+                <input class="texto" type="text" placeholder="Agregar tarea...">
+                <Button class="btn"> <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
+                <span class="letraBtn">Agregar</span>
+                </Button>
+            </div>
+           <div class="filtros">
+            <button class="btnP btnnn active">Pendientes</button>
+            <button class="btnPr btnnn">En Progreso</button>
+            <button class="btnF btnnn">Finalizadas</button>
+            
+           </div>
+             <section class="Cuadros-tareas"> 
+                  <div class="tareas tareas-pendientes mostrar" id="pendientes"></div>
+                  <div class="tareas tareas-progreso  " id="progreso"></div>
+                  <div class="tareas tareas-finalizadas " id="finalizadas"></div>
+             </section>
+        </section>
+
+    </main>
+
+
+    <script src="/js/index.js"></script>
+</body>
+</html>
