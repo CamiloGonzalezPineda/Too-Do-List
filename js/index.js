@@ -1,3 +1,11 @@
+
+let estadotareas = JSON.parse(localStorage.getItem('tareas')) || []
+
+function guardalocal() {
+    localStorage.setItem("tareas", JSON.stringify(estadotareas))
+}
+
+
 /** Selecionar los elementos del DOM **/
 const tareas = document.querySelectorAll('.tareas');
 const botonP = document.querySelector('.btnP');
@@ -7,8 +15,6 @@ const btnnn = document.querySelectorAll('.btnnn');
 const pendientes = document.querySelector('#pendientes');
 const progresoo = document.querySelector('#progreso');
 const finalizadas = document.querySelector('#finalizadas');
-
-
 
 const text = document.querySelector('.texto');
 const agregar = document.querySelector('.btn');
@@ -21,92 +27,111 @@ agregar.addEventListener('click', () => {
         alert('agregar tarea');
         return;
     }
+    estadotareas.push({
+        texto: tex,
+        estado: 'pendientes'
+    })
+    guardalocal()
+    renderizar()
 
-    tareas.forEach(caja => {
-        if (caja.classList.contains('tareas-pendientes')) {
-            const cajaTarea = document.createElement('div');
-            cajaTarea.classList.add('cajaTarea');
-
-            const check = document.createElement('input');
-            check.type = 'checkbox'
-            check.classList.add('checkTarea');
-            
-            const check2 = document.createElement('input');
-            check2.type = 'checkbox'
-            check2.classList.add('checkTarea2');
-
-            const nuevaTarea = document.createElement('p');
-            nuevaTarea.classList.add('nuevaTarea');
-            nuevaTarea.textContent = tex;
-
-            const editarTarea = document.createElement('div');
-            editarTarea.classList.add('editarTarea');
-
-            cajaTarea.appendChild(check);
-            //cajaTarea.appendChild(check2);
-            cajaTarea.appendChild(nuevaTarea);
-            cajaTarea.appendChild(editarTarea);
-
-            caja.appendChild(cajaTarea);
-            editarTarea.innerHTML = iconlapiz + icontrash;
-
-            text.value = '';
-            check.addEventListener('change', () => {
-                if (check.checked) {
-                   // nuevaTarea.classList.add('tachado');
-                    //editarTarea.classList.add('re');
-                    progresoo.appendChild(cajaTarea)
-                     cajaTarea.insertBefore(check2, nuevaTarea);
-                    check2.checked =false
-
-                } else {
-                    nuevaTarea.classList.remove('tachado');
-                    editarTarea.classList.remove('re');
-                    pendientes.appendChild(cajaTarea)
-                    check2.remove();
-
-                }
-            });
-            check2.addEventListener('change', () => {
-                if (check2.checked) {
-                    nuevaTarea.classList.add('tachado');
-                    //editarTarea.classList.add('re');
-                    finalizadas.appendChild(cajaTarea)
-
-                } else {
-                    progresoo.appendChild(cajaTarea)
-                    nuevaTarea.classList.remove('tachado');
-
-                }
-            });
+})
 
 
-            editarTarea.addEventListener('click', (e) => {
-                if (e.target.closest('.iconb')) {
-                    cajaTarea.remove()
-                }
-                if (e.target.closest('.iconl')) {
-                    const tareaactual = nuevaTarea.textContent
-                   const tareamodificada = prompt('Escribe la tarea a modificar',tareaactual)
+function renderizar() {
 
-                    if (tareamodificada !== null && tareamodificada.trim() !== '') {
-                        nuevaTarea.textContent = tareamodificada
-                    }
-                     
-                    
-                }
-            })
+    pendientes.textContent = ''
+    progresoo.textContent = ''
+    finalizadas.textContent = ''
 
+    estadotareas.forEach((tarea, index) => {
+
+        const cajaTarea = document.createElement('div');
+        cajaTarea.classList.add('cajaTarea');
+
+        const check = document.createElement('input');
+        check.type = 'checkbox'
+        check.classList.add('checkTarea');
+
+        const check2 = document.createElement('input');
+        check2.type = 'checkbox'
+        check2.classList.add('checkTarea2');
+
+        const nuevaTarea = document.createElement('p');
+        nuevaTarea.classList.add('nuevaTarea');
+        nuevaTarea.textContent = tarea.texto;
+
+        const editarTarea = document.createElement('div');
+        editarTarea.classList.add('editarTarea');
+
+        cajaTarea.appendChild(check);
+        //cajaTarea.appendChild(check2);
+        cajaTarea.appendChild(nuevaTarea);
+        cajaTarea.appendChild(editarTarea);
+
+        if (tarea.estado === 'pendientes') {
+            pendientes.appendChild(cajaTarea);
 
         }
+
+        if (tarea.estado === 'progreso') {
+            progresoo.appendChild(cajaTarea);
+            check.checked = true;
+
+        }
+
+        if (tarea.estado === 'finalizadas') {
+            finalizadas.appendChild(cajaTarea);
+            check.checked = true;
+            check2.checked = true;
+            nuevaTarea.classList.add('tachado')
+        }
+
+
+        if (tarea.estado !== 'pendientes') {
+            cajaTarea.insertBefore(check2, nuevaTarea);
+        }
+
+        editarTarea.innerHTML = iconlapiz + icontrash;
+
+        text.value = '';
+
+        check.addEventListener('change', () => {
+            tarea.estado = check.checked ? 'progreso' : 'pendientes';
+            guardalocal();
+            renderizar();
+        });
+        check2.addEventListener('change', () => {
+            tarea.estado = check2.checked ? 'finalizadas' : 'progreso';
+            guardalocal();
+            renderizar();
+        });
+
+        editarTarea.addEventListener('click', (e) => {
+            if (e.target.closest('.iconb')) {
+                estadotareas.splice(index, 1)
+                guardalocal()
+                renderizar()
+            }
+            if (e.target.closest('.iconl')) {
+                const tareamodificada = prompt('Escribe la tarea a modificar', tarea.texto)
+
+                if (tareamodificada !== null && tareamodificada.trim() !== '') {
+                    tarea.texto = tareamodificada
+                }
+                guardalocal()
+                renderizar()
+
+            }
+        })
+
+
+
 
 
 
     })
 
-})
-
-
+}
 
 
 /** Agregar eventos de clic a los botones **/
@@ -147,4 +172,8 @@ btnnn.forEach(boton => {
 
         boton.classList.add('active');
     });
+})
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderizar()
 })
